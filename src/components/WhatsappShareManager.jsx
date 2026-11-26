@@ -77,15 +77,20 @@ export function buildWhatsappApiUrl(message, rawPhone = '') {
   return `https://api.whatsapp.com/send?text=${encodedText}`;
 }
 
+const PRODUCTION_BASE_URL = 'https://www.vardh.web.id';
+
 export default function WhatsappShareManager() {
   const [baseUrl, setBaseUrl] = useState(() => {
     try {
       const saved = localStorage.getItem(BASE_URL_STORAGE_KEY);
-      if (saved) return saved;
+      if (saved && !saved.includes('localhost')) return saved;
     } catch {
       // ignore
     }
-    return typeof window !== 'undefined' ? window.location.origin : 'https://joel-anya.vercel.app';
+    if (typeof window !== 'undefined' && !window.location.hostname.includes('localhost')) {
+      return window.location.origin;
+    }
+    return PRODUCTION_BASE_URL;
   });
 
   const [guests, setGuests] = useState(() => {
