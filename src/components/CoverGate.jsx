@@ -70,7 +70,7 @@ export default function CoverGate({ guestName, onOpen, isMusicPlaying, onToggleA
             }`}
           />
           <span className="tracking-wide">
-            {isMusicPlaying ? `${WEDDING_DATA.music.title} • Intro` : 'Putar Musik'}
+            {isMusicPlaying ? WEDDING_DATA.music.title : 'Putar Musik'}
           </span>
           {isMusicPlaying ? (
             <Volume2 className="h-3.5 w-3.5 text-gold-300" />

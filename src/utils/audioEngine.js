@@ -119,24 +119,27 @@ class WeddingAudioEngine {
   }
 
   /**
-   * Jumps directly into the Chorus/Reff ("Tak terbatas kuasa-Mu...") when opening the invitation.
+   * Starts from 00:00 if not yet playing, or continues smoothly from current position
+   * when the guest opens the invitation (no jump to chorus/reff).
    */
-  async playFromReff(customSeconds) {
+  async playContinuous() {
     const audio = this.ensureAudio();
     if (!audio) return false;
 
-    const target = typeof customSeconds === 'number' ? customSeconds : this.reffStartSeconds;
-
     try {
-      this.seekSafely(target);
-      const playPromise = audio.play();
-      this.fadeVolume(0.18, 0.78, 550);
-      await playPromise;
-
-      if (Math.abs(audio.currentTime - target) > 2.5) {
-        this.seekSafely(target);
+      if (!audio.paused) {
+        // Already playing from the cover gate — continue seamlessly with gentle volume lift
+        this.fadeVolume(audio.volume, 0.72, 450);
+        this.isPlaying = true;
+        return true;
       }
 
+      if (audio.currentTime === 0) {
+        this.fadeVolume(0.12, 0.72, 650);
+      } else {
+        this.fadeVolume(0.2, 0.72, 400);
+      }
+      await audio.play();
       this.isPlaying = true;
       return true;
     } catch {

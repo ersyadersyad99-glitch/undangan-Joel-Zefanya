@@ -101,8 +101,8 @@ export default function App() {
 
   const handleOpenInvitation = async () => {
     setIsOpened(true);
-    // Jump straight into the Chorus/Reff ("Tak terbatas kuasa-Mu...") at 01:07.6
-    const started = await audioEngine.playFromReff();
+    // Play from beginning (00:00) or continue smoothly if already playing on cover
+    const started = await audioEngine.playContinuous();
     setIsMusicPlaying(started);
   };
 
