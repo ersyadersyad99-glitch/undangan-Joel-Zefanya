@@ -89,7 +89,7 @@ export default function GalleryReel() {
           </h2>
           <AnchorDivider light />
           <p className="mx-auto max-w-lg text-sm text-ivory-200/80">
-            Setiap bingkai bergerak perlahan merekam kisah kasih Joel &amp; Anya. Tekan tombol
+            Setiap bingkai bergerak perlahan merekam kisah kasih Joel &amp; Zefanya. Tekan tombol
             di bawah untuk menonton montase sinematik otomatis.
           </p>
 

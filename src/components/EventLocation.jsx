@@ -49,7 +49,7 @@ export default function EventLocation() {
           <div className="relative h-72 sm:h-96 w-full overflow-hidden">
             <img
               src={event.bannerPhoto}
-              alt="Joel dan Anya — Ibadah Pemberkatan Nikah"
+              alt="Joel dan Zefanya — Ibadah Pemberkatan Nikah"
               style={{ objectPosition: event.bannerObjectPosition }}
               className="h-full w-full object-cover kb-zoom-out scale-[1.01]"
             />

@@ -83,9 +83,9 @@ export default function HeroCountdown({ guestName }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, delay: 0.1 }}
-          className="mt-3 font-serif text-6xl sm:text-7xl font-semibold leading-[0.95] gold-shimmer-text"
+          className="mt-3 font-serif text-5xl sm:text-7xl font-semibold leading-[0.98] gold-shimmer-text"
         >
-          Joel &amp; Anya
+          Joel &amp; Zefanya
         </motion.h1>
 
         <AnchorDivider light />

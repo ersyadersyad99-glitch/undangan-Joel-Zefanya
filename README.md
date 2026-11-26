@@ -1,4 +1,4 @@
-# Digital Wedding Invitation — Joel & Anya (Nautical Voyage Edition)
+# Digital Wedding Invitation — Joel & Zefanya (Nautical Voyage Edition)
 
 Undangan pernikahan digital *mobile-first* bertema **Premium Nautical Luxury** untuk pernikahan Kristen Protestan **Joel Fernando Haumahu & Albiana Zefanya** (**Rabu, 02 Desember 2026** di **GBI Teluk Buyung House of Prayer (HOP), Bekasi Utara**).
 

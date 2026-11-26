@@ -2,8 +2,8 @@ export const WEDDING_DATA = {
   brand: 'VARDH Digital Solutions',
   edition: 'Nautical Voyage Edition',
   couple: {
-    shortTitle: 'Joel & Anya',
-    monogram: 'J & A',
+    shortTitle: 'Joel & Zefanya',
+    monogram: 'J & Z',
     groom: {
       nickName: 'Joel',
       fullName: 'Joel Fernando Haumahu',
@@ -16,7 +16,7 @@ export const WEDDING_DATA = {
       quote: '“Di setiap samudra yang kuarungi, hatiku selalu menemukan pelabuhan terindahnya di sisimu.”',
     },
     bride: {
-      nickName: 'Anya',
+      nickName: 'Zefanya',
       fullName: 'Albiana Zefanya',
       role: 'The Bride',
       parentsLabel: 'Putri dari',
@@ -160,7 +160,7 @@ export const WEDDING_DATA = {
       id: 'reel-1',
       src: '/photos/cover-hero.jpeg',
       title: 'In the Spotlight of Love',
-      caption: 'Joel & Anya — 02 Desember 2026',
+      caption: 'Joel & Zefanya — 02 Desember 2026',
       objectPosition: '66% 32%',
       motionClass: 'kb-push-in',
     },
@@ -220,7 +220,7 @@ export const WEDDING_DATA = {
       attendance: 'Hadir',
       guests: 4,
       message:
-        'Selamat menempuh hidup baru Joel & Anya! Kiranya Tuhan Yesus senantiasa menjadi nahkoda dalam bahtera rumah tangga kalian. Tuhan memberkati melimpah.',
+        'Selamat menempuh hidup baru Joel & Zefanya! Kiranya Tuhan Yesus senantiasa menjadi nahkoda dalam bahtera rumah tangga kalian. Tuhan memberkati melimpah.',
       createdAt: '2026-11-25T10:30:00+07:00',
     },
     {
@@ -229,7 +229,7 @@ export const WEDDING_DATA = {
       attendance: 'Hadir',
       guests: 4,
       message:
-        'Sungguh indah waktu Tuhan seperti Pengkhotbah 3:1. Doa kami menyertai pemberkatan nikah Joel & Anya di GBI Teluk Buyung HOP. Bahagia dan rukun selalu!',
+        'Sungguh indah waktu Tuhan seperti Pengkhotbah 3:1. Doa kami menyertai pemberkatan nikah Joel & Zefanya di GBI Teluk Buyung HOP. Bahagia dan rukun selalu!',
       createdAt: '2026-11-25T14:15:00+07:00',
     },
     {
@@ -238,7 +238,7 @@ export const WEDDING_DATA = {
       attendance: 'Hadir',
       guests: 2,
       message:
-        'Fair winds and following seas, Capt. Joel & Anya! Semoga bahtera pernikahan kalian selalu kokoh, penuh sukacita, dan menjadi berkat bagi banyak orang.',
+        'Fair winds and following seas, Capt. Joel & Zefanya! Semoga bahtera pernikahan kalian selalu kokoh, penuh sukacita, dan menjadi berkat bagi banyak orang.',
       createdAt: '2026-11-26T09:00:00+07:00',
     },
   ],
@@ -248,7 +248,7 @@ export function getGoogleCalendarUrl() {
   // 02 Dec 2026 10:00 WIB (UTC+7) -> 02 Dec 2026 03:00:00Z to 06:00:00Z
   const params = new URLSearchParams({
     action: 'TEMPLATE',
-    text: 'Pemberkatan Nikah Joel & Anya (Holy Matrimony)',
+    text: 'Pemberkatan Nikah Joel & Zefanya (Holy Matrimony)',
     dates: '20261202T030000Z/20261202T060000Z',
     details:
       'Pemberkatan Nikah Joel Fernando Haumahu & Albiana Zefanya.\n"For everything there is a season, and a time for every matter under heaven." (Ecclesiastes 3:1)\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=Q293%2BM73+Marga+Mulya+Bekasi+Utara',

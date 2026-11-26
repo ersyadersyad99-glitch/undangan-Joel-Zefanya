@@ -80,7 +80,7 @@ export default function ScriptureStory() {
               <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-navy-950 shadow-luxury">
                 <img
                   src={WEDDING_DATA.scripture.photo}
-                  alt="Joel dan Anya dengan buket putih dan pedang pora"
+                  alt="Joel dan Zefanya dengan buket putih dan pedang pora"
                   style={{ objectPosition: WEDDING_DATA.scripture.objectPosition }}
                   className="h-full w-full object-cover kb-zoom-in-right"
                 />

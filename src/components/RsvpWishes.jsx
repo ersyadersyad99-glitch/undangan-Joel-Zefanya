@@ -4,7 +4,7 @@ import { Send, CheckCircle2, Clock3, HelpCircle, Users, HeartHandshake } from 'l
 import { AnchorDivider } from './NauticalDecor';
 import { WEDDING_DATA } from '../data/weddingData';
 
-const STORAGE_KEY = 'joel_anya_rsvp_wishes_v2';
+const STORAGE_KEY = 'joel_zefanya_rsvp_wishes_v3';
 
 function formatRelativeDate(iso) {
   try {
@@ -110,7 +110,7 @@ export default function RsvpWishes({ guestName, onNotify }) {
           <AnchorDivider />
           <p className="mx-auto max-w-lg text-sm text-navy-800/80">
             Konfirmasi kehadiran Anda sangat membantu kami dalam mempersiapkan acara pemberkatan.
-            Tinggalkan pula doa dan restu terbaik untuk Joel &amp; Anya.
+            Tinggalkan pula doa dan restu terbaik untuk Joel &amp; Zefanya.
           </p>
         </motion.div>
 
@@ -233,7 +233,7 @@ export default function RsvpWishes({ guestName, onNotify }) {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tuliskan doa dan harapan terbaik Anda untuk Joel & Anya..."
+                  placeholder="Tuliskan doa dan harapan terbaik Anda untuk Joel & Zefanya..."
                   className="mt-1.5 w-full resize-none rounded-xl border border-gold-500/30 bg-navy-950/75 px-4 py-2.5 text-sm text-ivory-50 placeholder:text-ivory-200/35 focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400"
                 />
               </div>

@@ -21,7 +21,7 @@ export default function CoverGate({ guestName, onOpen, isMusicPlaying, onToggleA
       <div className="absolute inset-0 overflow-hidden">
         <img
           src={WEDDING_DATA.cover.photo}
-          alt="Joel dan Anya"
+          alt="Joel dan Zefanya"
           style={{ objectPosition: WEDDING_DATA.cover.objectPosition }}
           className="h-full w-full object-cover kb-push-in opacity-85"
         />
@@ -90,8 +90,8 @@ export default function CoverGate({ guestName, onOpen, isMusicPlaying, onToggleA
         <p className="font-serif italic text-gold-300 text-lg sm:text-xl tracking-wide">
           Holy Matrimony of
         </p>
-        <h1 className="mt-1 font-serif text-5xl sm:text-6xl font-semibold tracking-tight gold-shimmer-text leading-none">
-          Joel &amp; Anya
+        <h1 className="mt-1 font-serif text-4xl sm:text-6xl font-semibold tracking-tight gold-shimmer-text leading-none">
+          Joel &amp; Zefanya
         </h1>
         <p className="mt-2 text-xs tracking-[0.24em] uppercase text-ivory-200/75">
           {WEDDING_DATA.event.dateDisplay}

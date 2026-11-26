@@ -14,8 +14,8 @@ import {
 } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 
-const GUEST_STORAGE_KEY = 'joel_anya_wa_guests_v1';
-const BASE_URL_STORAGE_KEY = 'joel_anya_wa_baseurl_v1';
+const GUEST_STORAGE_KEY = 'joel_zefanya_wa_guests_v2';
+const BASE_URL_STORAGE_KEY = 'joel_zefanya_wa_baseurl_v2';
 
 const DEFAULT_GUESTS = [
   { id: 'g-1', name: 'Eryad & Intan', phone: '' },
@@ -46,7 +46,7 @@ _"For everything there is a season, and a time for every matter under heaven."_ 
 Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir. Terima kasih, Tuhan Yesus memberkati. 🙏✨
 
 Salam hangat,
-*Joel & Anya*`;
+*Joel & Zefanya*`;
 
 function normalizeIndonesianPhone(raw) {
   const digits = String(raw || '').replace(/\D/g, '');
@@ -77,7 +77,7 @@ export function buildWhatsappApiUrl(message, rawPhone = '') {
   return `https://api.whatsapp.com/send?text=${encodedText}`;
 }
 
-const PRODUCTION_BASE_URL = 'https://joel-anya.vardh.web.id';
+const PRODUCTION_BASE_URL = 'https://joel-zefanya.vardh.web.id';
 
 export default function WhatsappShareManager() {
   const [baseUrl, setBaseUrl] = useState(() => {
@@ -197,7 +197,7 @@ export default function WhatsappShareManager() {
               WhatsApp Share Generator
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-ivory-200/75">
-              Buat &amp; kirim link undangan pribadi Joel &amp; Anya langsung via WhatsApp API.
+              Buat &amp; kirim link undangan pribadi Joel &amp; Zefanya langsung via WhatsApp API.
             </p>
           </div>
 
@@ -218,14 +218,14 @@ export default function WhatsappShareManager() {
             <Link2 className="h-4 w-4" /> Domain Website Undangan (URL Utama)
           </label>
           <p className="mt-1 text-xs text-ivory-200/65">
-            Ganti dengan URL domain live setelah deploy (contoh: <code className="text-gold-200">https://undangan-joel-anya.vercel.app</code>). Semua tombol WhatsApp otomatis mengikuti URL ini.
+            Ganti dengan URL domain live setelah deploy (contoh: <code className="text-gold-200">https://joel-zefanya.vardh.web.id</code>). Semua tombol WhatsApp otomatis mengikuti URL ini.
           </p>
           <input
             id="base-url-input"
             type="url"
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
-            placeholder="https://undangan-joel-anya.vercel.app"
+            placeholder="https://joel-zefanya.vardh.web.id"
             className="mt-3 w-full rounded-xl border border-gold-500/35 bg-navy-950 px-4 py-2.5 text-sm text-ivory-50 focus:border-gold-400 focus:outline-none"
           />
 
