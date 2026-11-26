@@ -26,8 +26,8 @@ export default function CoverGate({ guestName, onOpen, isMusicPlaying, onToggleA
           className="h-full w-full object-cover kb-push-in opacity-85"
         />
         {/* Luxury vignette & navy contrast gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-navy-950/75 via-navy-950/25 to-navy-950/95" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/65 via-transparent to-navy-950/35" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-950/65 via-navy-950/10 to-navy-950/95" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/30 via-transparent to-navy-950/30" />
       </div>
 
       {/* Golden Stardust + Moonlight Water Ripple Canvas */}

@@ -85,6 +85,10 @@ export const WEDDING_DATA = {
     },
   ],
   cover: {
+    photo: '/photos/cover-front.jpeg',
+    objectPosition: '50% 22%',
+  },
+  hero: {
     photo: '/photos/cover-hero.jpeg',
     objectPosition: '71% 28%',
   },

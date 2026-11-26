@@ -44,9 +44,9 @@ export default function HeroCountdown({ guestName }) {
       {/* Blended Hero Photo with Slow Zoom-Out Motion */}
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src={WEDDING_DATA.cover.photo}
+          src={WEDDING_DATA.hero.photo}
           alt="Joel Fernando Haumahu & Albiana Zefanya"
-          style={{ objectPosition: WEDDING_DATA.cover.objectPosition }}
+          style={{ objectPosition: WEDDING_DATA.hero.objectPosition }}
           className="h-full w-full object-cover kb-zoom-out opacity-70 mix-blend-luminosity sm:mix-blend-normal"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-navy-950/75 via-navy-900/50 to-navy-900" />
