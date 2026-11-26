@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { MailOpen, Compass } from 'lucide-react';
+import { MailOpen, Compass, Volume2, VolumeX } from 'lucide-react';
 import NauticalMotionCanvas from './NauticalMotionCanvas';
 import { WEDDING_DATA } from '../data/weddingData';
 
-export default function CoverGate({ guestName, onOpen }) {
+export default function CoverGate({ guestName, onOpen, isMusicPlaying, onToggleAudio }) {
   const displayGuest = guestName || 'Bapak / Ibu / Saudara/i';
 
   return (
@@ -35,6 +35,31 @@ export default function CoverGate({ guestName, onOpen }) {
 
       {/* Subtle gold inner framing border */}
       <div className="pointer-events-none absolute inset-3 sm:inset-5 rounded-2xl border border-gold-500/25" />
+
+      {/* Top-Right Front Page Audio Control Pill */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggleAudio?.();
+        }}
+        aria-label={isMusicPlaying ? 'Matikan musik halaman depan' : 'Putar musik halaman depan'}
+        className="absolute top-6 right-6 z-20 inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-navy-950/80 px-3.5 py-1.5 text-[11px] font-medium text-gold-200 backdrop-blur-md shadow-luxury transition hover:border-gold-300 hover:bg-navy-900"
+      >
+        <span
+          className={`h-2 w-2 rounded-full ${
+            isMusicPlaying ? 'bg-gold-400 animate-pulse' : 'bg-ivory-200/35'
+          }`}
+        />
+        <span className="hidden xs:inline sm:inline tracking-wide">
+          {isMusicPlaying ? WEDDING_DATA.music.title : 'Putar Musik'}
+        </span>
+        {isMusicPlaying ? (
+          <Volume2 className="h-3.5 w-3.5 text-gold-300" />
+        ) : (
+          <VolumeX className="h-3.5 w-3.5 text-ivory-200/70" />
+        )}
+      </button>
 
       {/* Top Monogram Crest */}
       <motion.div

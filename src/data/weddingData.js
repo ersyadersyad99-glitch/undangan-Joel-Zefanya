@@ -102,11 +102,12 @@ export const WEDDING_DATA = {
     note: 'Doa restu Bapak/Ibu/Saudara/i merupakan karunia terindah bagi kami. Namun apabila ingin menyampaikan tanda kasih, dapat disalurkan melalui rekening berikut.',
   },
   music: {
-    title: 'Tak Terbatas Kuasa-Mu',
-    subtitle: 'Instrumental Worship',
+    title: 'Tak Terbatas',
+    subtitle: 'UNDVD feat. UF Band',
     src: '/music.mp3',
-    // Set to true once you place the licensed "Tak Terbatas Kuasa-Mu" file at public/music.mp3
-    hasCustomMp3: false,
+    hasCustomMp3: true,
+    // Exact chorus entrance ("Tak terbatas kuasa-Mu...") at 01:07.6
+    reffStartSeconds: 67.6,
   },
   gallery: [
     {

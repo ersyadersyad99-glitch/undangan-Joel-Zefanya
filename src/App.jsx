@@ -46,6 +46,40 @@ export default function App() {
   }, [isOpened, showShareTool]);
 
   useEffect(() => {
+    if (showShareTool || isOpened) return undefined;
+
+    // Preload MP3 & attempt intro playback from 00:00 on Cover Gate
+    let cancelled = false;
+    audioEngine.ensureAudio();
+
+    const tryAutoplayIntro = async () => {
+      const ok = await audioEngine.playIntro();
+      if (!cancelled) setIsMusicPlaying(ok);
+    };
+
+    tryAutoplayIntro();
+
+    // If browser blocks unmuted autoplay on initial load, unlock intro on first interaction on cover
+    const handleFirstCoverTouch = async (event) => {
+      if (isOpened || audioEngine.isPlaying) return;
+      // If user clicked the Open Invitation button or audio button directly, let their own handler run
+      const target = event.target;
+      if (target && typeof target.closest === 'function' && target.closest('button')) return;
+      const ok = await audioEngine.playIntro();
+      if (!cancelled) setIsMusicPlaying(ok);
+    };
+
+    window.addEventListener('pointerdown', handleFirstCoverTouch, { passive: true });
+    window.addEventListener('keydown', handleFirstCoverTouch, { passive: true });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('pointerdown', handleFirstCoverTouch);
+      window.removeEventListener('keydown', handleFirstCoverTouch);
+    };
+  }, [showShareTool, isOpened]);
+
+  useEffect(() => {
     return () => {
       audioEngine.destroy();
     };
@@ -67,7 +101,8 @@ export default function App() {
 
   const handleOpenInvitation = async () => {
     setIsOpened(true);
-    const started = await audioEngine.play();
+    // Jump straight into the Chorus/Reff ("Tak terbatas kuasa-Mu...") at 01:07.6
+    const started = await audioEngine.playFromReff();
     setIsMusicPlaying(started);
   };
 
@@ -81,7 +116,12 @@ export default function App() {
       {/* Page 1: Opening Cover Gate */}
       <AnimatePresence>
         {!isOpened && (
-          <CoverGate guestName={guestName} onOpen={handleOpenInvitation} />
+          <CoverGate
+            guestName={guestName}
+            onOpen={handleOpenInvitation}
+            isMusicPlaying={isMusicPlaying}
+            onToggleAudio={handleToggleAudio}
+          />
         )}
       </AnimatePresence>
 

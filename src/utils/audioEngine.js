@@ -1,167 +1,191 @@
-/**
- * Dual-mode Wedding Audio Engine:
- * 1. Attempts to play `/music.mp3` ("Tak Terbatas Kuasa-Mu" instrumental) if provided in `public/music.mp3`.
- * 2. If `music.mp3` is absent or unavailable, falls back seamlessly to a warm, reverent
- *    Web Audio API worship-piano & ambient pad progression so the nautical ship-wheel
- *    audio button always delivers a serene musical experience with zero console errors.
- */
-
 import { WEDDING_DATA } from '../data/weddingData';
 
+/**
+ * Wedding Audio Engine with Intro-to-Reff transition:
+ * - Cover Gate (Halaman Depan): plays from 00:00 (orchestral piano intro)
+ * - "Buka Undangan" click: jumps cleanly to the Reff ("Tak terbatas kuasa-Mu..." at 01:07.6)
+ *   with a smooth cinematic volume swell, keeping synchronous play() inside the user gesture
+ *   for iOS Safari & Android Chrome compatibility.
+ */
 class WeddingAudioEngine {
-  constructor(src = '/music.mp3', hasCustomMp3 = false) {
+  constructor(src = '/music.mp3', reffStartSeconds = 67.6) {
     this.src = src;
+    this.reffStartSeconds = reffStartSeconds;
     this.audio = null;
-    this.useSynthFallback = !hasCustomMp3;
-    this.ctx = null;
-    this.masterGain = null;
-    this.loopTimer = null;
+    this.fadeTimer = null;
     this.isPlaying = false;
-    this.stepIndex = 0;
   }
 
-  async play() {
-    if (this.isPlaying) return true;
-
-    if (!this.audio && !this.useSynthFallback) {
-      this.audio = new Audio(this.src);
-      this.audio.loop = true;
-      this.audio.volume = 0.55;
-    }
-
-    if (this.audio && !this.useSynthFallback) {
-      try {
-        await this.audio.play();
+  ensureAudio() {
+    if (typeof window === 'undefined') return null;
+    if (!this.audio) {
+      const audio = new Audio(this.src);
+      audio.loop = true;
+      audio.preload = 'auto';
+      audio.volume = 0.55;
+      audio.setAttribute('playsinline', 'true');
+      audio.addEventListener('play', () => {
         this.isPlaying = true;
-        return true;
-      } catch {
-        this.useSynthFallback = true;
-      }
+      });
+      audio.addEventListener('pause', () => {
+        this.isPlaying = false;
+      });
+      this.audio = audio;
     }
-
-    return this.startSynth();
+    return this.audio;
   }
 
-  startSynth() {
+  fadeVolume(from, to, durationMs = 550) {
+    const audio = this.audio;
+    if (!audio) return;
+    if (this.fadeTimer) {
+      clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
+    }
+
+    const steps = 18;
+    const stepTime = Math.max(16, Math.round(durationMs / steps));
+    let currentStep = 0;
+
     try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return false;
+      audio.volume = Math.max(0, Math.min(1, from));
+    } catch {
+      // iOS Safari ignores programmatic volume changes; safe to ignore
+      return;
+    }
 
-      if (!this.ctx) {
-        this.ctx = new AudioContextClass();
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = 0.0001;
-        this.masterGain.connect(this.ctx.destination);
+    this.fadeTimer = setInterval(() => {
+      currentStep += 1;
+      const ratio = Math.min(1, currentStep / steps);
+      try {
+        audio.volume = Math.max(0, Math.min(1, from + (to - from) * ratio));
+      } catch {
+        clearInterval(this.fadeTimer);
+        this.fadeTimer = null;
+        return;
       }
-
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume();
+      if (ratio >= 1) {
+        clearInterval(this.fadeTimer);
+        this.fadeTimer = null;
       }
+    }, stepTime);
+  }
 
-      const now = this.ctx.currentTime;
-      this.masterGain.gain.cancelScheduledValues(now);
-      this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
-      this.masterGain.gain.linearRampToValueAtTime(0.14, now + 1.4);
+  seekSafely(targetSeconds) {
+    const audio = this.ensureAudio();
+    if (!audio) return;
 
+    const applySeek = () => {
+      try {
+        audio.currentTime = targetSeconds;
+      } catch {
+        // Retry once metadata/canplay arrives
+      }
+    };
+
+    if (audio.readyState >= 1) {
+      applySeek();
+    } else {
+      const onReady = () => {
+        applySeek();
+        audio.removeEventListener('loadedmetadata', onReady);
+        audio.removeEventListener('canplay', onReady);
+      };
+      audio.addEventListener('loadedmetadata', onReady);
+      audio.addEventListener('canplay', onReady);
+    }
+  }
+
+  /**
+   * Attempts to play the intro from 00:00 on the Opening Cover Gate.
+   */
+  async playIntro() {
+    const audio = this.ensureAudio();
+    if (!audio) return false;
+    if (!audio.paused) return true;
+
+    try {
+      if (audio.currentTime > 4) {
+        this.seekSafely(0);
+      }
+      this.fadeVolume(0.08, 0.55, 800);
+      await audio.play();
       this.isPlaying = true;
-      this.scheduleProgression();
       return true;
     } catch {
+      this.isPlaying = false;
       return false;
     }
   }
 
-  scheduleProgression() {
-    if (this.loopTimer) clearInterval(this.loopTimer);
+  /**
+   * Jumps directly into the Chorus/Reff ("Tak terbatas kuasa-Mu...") when opening the invitation.
+   */
+  async playFromReff(customSeconds) {
+    const audio = this.ensureAudio();
+    if (!audio) return false;
 
-    // Reverent worship ballad chord progression in D Major (D -> A/C# -> Bm7 -> Gmaj7 -> Em7 -> A7sus4)
-    const chords = [
-      { bass: 146.83, notes: [293.66, 369.99, 440.0, 587.33] }, // Dmaj
-      { bass: 138.59, notes: [277.18, 329.63, 440.0, 554.37] }, // A/C#
-      { bass: 123.47, notes: [246.94, 293.66, 369.99, 493.88] }, // Bm7
-      { bass: 196.0, notes: [246.94, 293.66, 369.99, 440.0] }, // Gmaj9
-      { bass: 164.81, notes: [246.94, 293.66, 329.63, 493.88] }, // Em7
-      { bass: 110.0, notes: [220.0, 293.66, 329.63, 440.0] }, // A7sus4
-    ];
+    const target = typeof customSeconds === 'number' ? customSeconds : this.reffStartSeconds;
 
-    const triggerChord = () => {
-      if (!this.isPlaying || !this.ctx || !this.masterGain) return;
-      const chord = chords[this.stepIndex % chords.length];
-      this.stepIndex += 1;
-      const now = this.ctx.currentTime;
+    try {
+      this.seekSafely(target);
+      const playPromise = audio.play();
+      this.fadeVolume(0.18, 0.78, 550);
+      await playPromise;
 
-      // Warm cello/pad bass
-      this.playTone(chord.bass, now, 3.8, 0.22, 'sine');
+      if (Math.abs(audio.currentTime - target) > 2.5) {
+        this.seekSafely(target);
+      }
 
-      // Gentle arpeggiated piano-harp voicings
-      chord.notes.forEach((freq, idx) => {
-        this.playTone(freq, now + idx * 0.28, 3.2 - idx * 0.15, 0.14, 'triangle');
-      });
-    };
-
-    triggerChord();
-    this.loopTimer = setInterval(triggerChord, 3800);
-  }
-
-  playTone(freq, startTime, duration, peakGain, type = 'sine') {
-    if (!this.ctx || !this.masterGain) return;
-    const osc = this.ctx.createOscillator();
-    const filter = this.ctx.createBiquadFilter();
-    const env = this.ctx.createGain();
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, startTime);
-
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1100, startTime);
-
-    env.gain.setValueAtTime(0.0001, startTime);
-    env.gain.exponentialRampToValueAtTime(peakGain, startTime + 0.16);
-    env.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-    osc.connect(filter);
-    filter.connect(env);
-    env.connect(this.masterGain);
-
-    osc.start(startTime);
-    osc.stop(startTime + duration + 0.05);
+      this.isPlaying = true;
+      return true;
+    } catch {
+      this.isPlaying = false;
+      return false;
+    }
   }
 
   pause() {
-    this.isPlaying = false;
-    if (this.audio && !this.useSynthFallback) {
+    if (this.fadeTimer) {
+      clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
+    }
+    if (this.audio) {
       this.audio.pause();
     }
-    if (this.loopTimer) {
-      clearInterval(this.loopTimer);
-      this.loopTimer = null;
-    }
-    if (this.ctx && this.masterGain) {
-      const now = this.ctx.currentTime;
-      this.masterGain.gain.cancelScheduledValues(now);
-      this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
-      this.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.4);
-    }
+    this.isPlaying = false;
   }
 
   async toggle() {
-    if (this.isPlaying) {
+    const audio = this.ensureAudio();
+    if (!audio) return false;
+
+    if (!audio.paused) {
       this.pause();
       return false;
     }
-    return this.play();
+
+    try {
+      await audio.play();
+      this.fadeVolume(0.2, 0.72, 350);
+      this.isPlaying = true;
+      return true;
+    } catch {
+      this.isPlaying = false;
+      return false;
+    }
   }
 
   destroy() {
     this.pause();
-    if (this.ctx) {
-      this.ctx.close().catch(() => {});
-      this.ctx = null;
+    if (this.audio) {
+      this.audio.src = '';
+      this.audio = null;
     }
   }
 }
 
 export const audioEngine = new WeddingAudioEngine(
   WEDDING_DATA.music.src,
-  Boolean(WEDDING_DATA.music.hasCustomMp3)
+  WEDDING_DATA.music.reffStartSeconds ?? 67.6
 );
