@@ -36,37 +36,12 @@ export default function CoverGate({ guestName, onOpen, isMusicPlaying, onToggleA
       {/* Subtle gold inner framing border */}
       <div className="pointer-events-none absolute inset-3 sm:inset-5 rounded-2xl border border-gold-500/25" />
 
-      {/* Top-Right Front Page Audio Control Pill */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onToggleAudio?.();
-        }}
-        aria-label={isMusicPlaying ? 'Matikan musik halaman depan' : 'Putar musik halaman depan'}
-        className="absolute top-6 right-6 z-20 inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-navy-950/80 px-3.5 py-1.5 text-[11px] font-medium text-gold-200 backdrop-blur-md shadow-luxury transition hover:border-gold-300 hover:bg-navy-900"
-      >
-        <span
-          className={`h-2 w-2 rounded-full ${
-            isMusicPlaying ? 'bg-gold-400 animate-pulse' : 'bg-ivory-200/35'
-          }`}
-        />
-        <span className="hidden xs:inline sm:inline tracking-wide">
-          {isMusicPlaying ? WEDDING_DATA.music.title : 'Putar Musik'}
-        </span>
-        {isMusicPlaying ? (
-          <Volume2 className="h-3.5 w-3.5 text-gold-300" />
-        ) : (
-          <VolumeX className="h-3.5 w-3.5 text-ivory-200/70" />
-        )}
-      </button>
-
-      {/* Top Monogram Crest */}
+      {/* Top Monogram Crest & Front Page Audio Toggle */}
       <motion.div
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.15 }}
-        className="relative z-10 flex flex-col items-center pt-9 sm:pt-12 text-center px-6"
+        className="relative z-10 flex flex-col items-center pt-8 sm:pt-11 text-center px-6"
       >
         <div className="flex items-center gap-2 rounded-full border border-gold-500/40 bg-navy-950/55 px-4 py-1.5 backdrop-blur-md">
           <Compass className="h-3.5 w-3.5 text-gold-400" />
@@ -75,9 +50,34 @@ export default function CoverGate({ guestName, onOpen, isMusicPlaying, onToggleA
           </span>
         </div>
 
-        <p className="mt-4 font-display text-xs tracking-[0.35em] text-ivory-200/80 uppercase">
+        <p className="mt-3 font-display text-xs tracking-[0.35em] text-ivory-200/80 uppercase">
           {WEDDING_DATA.event.dateNumeric}
         </p>
+
+        {/* Centered Front Page Audio Control Pill (Zero overlap on all viewports) */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleAudio?.();
+          }}
+          aria-label={isMusicPlaying ? 'Matikan musik halaman depan' : 'Putar musik halaman depan'}
+          className="mt-3 inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-navy-950/75 px-3.5 py-1.5 text-[11px] font-medium text-gold-200 backdrop-blur-md shadow-luxury transition hover:border-gold-300 hover:bg-navy-900"
+        >
+          <span
+            className={`h-2 w-2 rounded-full ${
+              isMusicPlaying ? 'bg-gold-400 animate-pulse' : 'bg-ivory-200/35'
+            }`}
+          />
+          <span className="tracking-wide">
+            {isMusicPlaying ? `${WEDDING_DATA.music.title} • Intro` : 'Putar Musik'}
+          </span>
+          {isMusicPlaying ? (
+            <Volume2 className="h-3.5 w-3.5 text-gold-300" />
+          ) : (
+            <VolumeX className="h-3.5 w-3.5 text-ivory-200/70" />
+          )}
+        </button>
       </motion.div>
 
       {/* Bottom Luxury Gate Content */}
