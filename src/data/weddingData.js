@@ -45,8 +45,8 @@ export const WEDDING_DATA = {
       'https://www.google.com/maps/search/?api=1&query=Q293%2BM73+Marga+Mulya+Bekasi+Utara',
     mapsEmbedUrl:
       'https://maps.google.com/maps?q=GBI+Teluk+Buyung+House+of+Prayer+Q293%2BM73+Bekasi+Utara&t=&z=16&ie=UTF8&iwloc=&output=embed',
-    bannerPhoto: '/photos/event-banner.jpeg',
-    bannerObjectPosition: '45% 20%',
+    bannerPhoto: '/photos/event-banner-v2.jpeg',
+    bannerObjectPosition: '50% 26%',
   },
   scripture: {
     reference: 'Ecclesiastes 3:1',
