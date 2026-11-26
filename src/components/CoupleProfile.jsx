@@ -24,9 +24,7 @@ function PortraitArchCard({ person, align = 'left', delay = 0 }) {
             src={person.photo}
             alt={person.fullName}
             style={{ objectPosition: person.objectPosition }}
-            className={`h-full w-full object-cover kb-portrait-float ${
-              person.nickName === 'Anya' ? 'scale-[1.07]' : 'scale-[1.03]'
-            }`}
+            className="h-full w-full object-cover kb-portrait-float scale-[1.03]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent" />
 
