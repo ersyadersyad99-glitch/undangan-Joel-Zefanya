@@ -77,7 +77,7 @@ export function buildWhatsappApiUrl(message, rawPhone = '') {
   return `https://api.whatsapp.com/send?text=${encodedText}`;
 }
 
-const PRODUCTION_BASE_URL = 'https://www.vardh.web.id';
+const PRODUCTION_BASE_URL = 'https://joel-anya.vardh.web.id';
 
 export default function WhatsappShareManager() {
   const [baseUrl, setBaseUrl] = useState(() => {
