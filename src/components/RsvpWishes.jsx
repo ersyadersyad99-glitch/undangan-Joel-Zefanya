@@ -26,7 +26,10 @@ export default function RsvpWishes({ guestName, onNotify }) {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) {
+          const cleaned = parsed.filter((item) => item?.id !== 'seed-1' && item?.id !== 'seed-2');
+          if (cleaned.length > 0) return cleaned;
+        }
       }
     } catch {
       // ignore storage errors

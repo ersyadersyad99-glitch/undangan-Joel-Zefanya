@@ -215,24 +215,6 @@ export const WEDDING_DATA = {
   ],
   initialWishes: [
     {
-      id: 'seed-1',
-      name: 'Keluarga Besar Haumahu',
-      attendance: 'Hadir',
-      guests: 4,
-      message:
-        'Selamat menempuh hidup baru Joel & Zefanya! Kiranya Tuhan Yesus senantiasa menjadi nahkoda dalam bahtera rumah tangga kalian. Tuhan memberkati melimpah.',
-      createdAt: '2026-11-25T10:30:00+07:00',
-    },
-    {
-      id: 'seed-2',
-      name: 'Keluarga Besar Dien & Lumban Gaol',
-      attendance: 'Hadir',
-      guests: 4,
-      message:
-        'Sungguh indah waktu Tuhan seperti Pengkhotbah 3:1. Doa kami menyertai pemberkatan nikah Joel & Zefanya di GBI Teluk Buyung HOP. Bahagia dan rukun selalu!',
-      createdAt: '2026-11-25T14:15:00+07:00',
-    },
-    {
       id: 'seed-3',
       name: 'Rekan Perwira Pelayaran',
       attendance: 'Hadir',
