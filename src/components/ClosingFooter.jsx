@@ -59,9 +59,6 @@ export default function ClosingFooter() {
             <p className="mt-7 font-serif text-3xl sm:text-4xl italic text-ivory-50">
               Joel &amp; Zefanya
             </p>
-            <p className="mt-1 text-xs uppercase tracking-[0.22em] text-gold-300/85">
-              Beserta Keluarga Besar Haumahu &amp; Dien – Lumban Gaol
-            </p>
           </motion.div>
         </div>
       </div>
