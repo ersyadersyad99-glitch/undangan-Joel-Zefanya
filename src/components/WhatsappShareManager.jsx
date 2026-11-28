@@ -26,6 +26,7 @@ const GUEST_STORAGE_KEY = 'joel_zefanya_wa_guests_v2';
 const LEGACY_GUEST_STORAGE_KEY = 'joel_anya_wa_guests_v1';
 const BASE_URL_STORAGE_KEY = 'joel_zefanya_wa_baseurl_v2';
 const PRODUCTION_BASE_URL = 'https://joel-zefanya.vardh.web.id';
+const GUESTS_API_URL = 'https://undangan-joel-zefanya.ersyad-ersyad99.workers.dev/api/guests';
 
 const DEFAULT_GUESTS = [
   { id: 'g-1', name: 'Eryad & Intan', phone: '', sent: false },
@@ -184,7 +185,7 @@ export default function WhatsappShareManager() {
     if (!cloudEnabledRef.current) return false;
     setSyncState('saving');
     try {
-      const data = await fetchJsonSafe('/api/guests', {
+      const data = await fetchJsonSafe(GUESTS_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ guests: nextGuests, mode }),
@@ -206,7 +207,7 @@ export default function WhatsappShareManager() {
     setSyncState('checking');
     if (manual) setSyncNotice('');
     try {
-      const data = await fetchJsonSafe('/api/guests', { method: 'GET' });
+      const data = await fetchJsonSafe(GUESTS_API_URL, { method: 'GET' });
       if (!data?.synced) {
         cloudEnabledRef.current = false;
         setSyncState('local_only');
@@ -220,7 +221,7 @@ export default function WhatsappShareManager() {
 
       if (cloudGuests.length === 0) {
         // Cloud is empty -> safely auto-upload local list (rescues Joel's 200 guests automatically!)
-        const saved = await fetchJsonSafe('/api/guests', {
+        const saved = await fetchJsonSafe(GUESTS_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ guests: currentLocal, mode: 'merge' }),
@@ -243,7 +244,7 @@ export default function WhatsappShareManager() {
         );
 
         if (hasUnsyncedLocal) {
-          const merged = await fetchJsonSafe('/api/guests', {
+          const merged = await fetchJsonSafe(GUESTS_API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ guests: currentLocal, mode: 'merge' }),

@@ -5,6 +5,7 @@ import { AnchorDivider } from './NauticalDecor';
 import { WEDDING_DATA } from '../data/weddingData';
 
 const STORAGE_KEY = 'joel_zefanya_rsvp_wishes_v3';
+const WISHES_API_URL = 'https://undangan-joel-zefanya.ersyad-ersyad99.workers.dev/api/wishes';
 const SEED_IDS = new Set(['seed-1', 'seed-2', 'seed-3']);
 
 function stripSeedWishes(list) {
@@ -56,7 +57,7 @@ export default function RsvpWishes({ guestName, onNotify }) {
     let cancelled = false;
     const loadCloudWishes = async () => {
       try {
-        const res = await fetch('/api/wishes');
+        const res = await fetch(WISHES_API_URL);
         const ct = res.headers.get('content-type') || '';
         if (!ct.includes('application/json')) return;
         const data = await res.json();
@@ -114,7 +115,7 @@ export default function RsvpWishes({ guestName, onNotify }) {
     setTimeout(() => setSubmitted(false), 3500);
 
     try {
-      const res = await fetch('/api/wishes', {
+      const res = await fetch(WISHES_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(entry),
