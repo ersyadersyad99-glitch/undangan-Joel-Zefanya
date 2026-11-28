@@ -50,6 +50,31 @@ export default function RsvpWishes({ guestName, onNotify }) {
   }, [guestName, name]);
 
   useEffect(() => {
+    let cancelled = false;
+    const loadCloudWishes = async () => {
+      try {
+        const res = await fetch('/api/wishes');
+        const ct = res.headers.get('content-type') || '';
+        if (!ct.includes('application/json')) return;
+        const data = await res.json();
+        if (cancelled || !data?.synced || !Array.isArray(data.wishes)) return;
+        if (data.wishes.length > 0) {
+          // Keep cloud wishes on top, followed by any initial seed wishes not yet in cloud
+          const cloudIds = new Set(data.wishes.map((w) => w.id));
+          const seeds = WEDDING_DATA.initialWishes.filter((s) => !cloudIds.has(s.id));
+          setWishes([...data.wishes, ...seeds]);
+        }
+      } catch {
+        // fallback cleanly to localStorage
+      }
+    };
+    loadCloudWishes();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
     } catch {
@@ -66,7 +91,7 @@ export default function RsvpWishes({ guestName, onNotify }) {
     return { attending, totalGuests, maybe, totalWishes: wishes.length };
   }, [wishes]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmedName = name.trim();
     const trimmedMsg = message.trim();
@@ -89,6 +114,25 @@ export default function RsvpWishes({ guestName, onNotify }) {
     setSubmitted(true);
     onNotify?.('Terima kasih! Konfirmasi kehadiran & doa restu Anda telah tersimpan.');
     setTimeout(() => setSubmitted(false), 3500);
+
+    try {
+      const res = await fetch('/api/wishes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry),
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (ct.includes('application/json')) {
+        const data = await res.json();
+        if (data?.synced && Array.isArray(data.wishes)) {
+          const cloudIds = new Set(data.wishes.map((w) => w.id));
+          const seeds = WEDDING_DATA.initialWishes.filter((s) => !cloudIds.has(s.id));
+          setWishes([...data.wishes, ...seeds]);
+        }
+      }
+    } catch {
+      // already saved locally in localStorage
+    }
   };
 
   return (
