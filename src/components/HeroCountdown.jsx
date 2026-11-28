@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { CalendarPlus, MapPin, ChevronDown } from 'lucide-react';
+import { CalendarPlus, MapPin, ChevronDown, Radio } from 'lucide-react';
 import NauticalMotionCanvas from './NauticalMotionCanvas';
 import { AnchorDivider } from './NauticalDecor';
 import { WEDDING_DATA, getGoogleCalendarUrl } from '../data/weddingData';
@@ -138,7 +138,7 @@ export default function HeroCountdown({ guestName }) {
           </div>
         </motion.div>
 
-        {/* Save to Google Calendar Button */}
+        {/* Save to Google Calendar & Live Streaming Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -154,6 +154,16 @@ export default function HeroCountdown({ guestName }) {
           >
             <CalendarPlus className="h-4 w-4" />
             Simpan ke Google Calendar
+          </a>
+
+          <a
+            href={WEDDING_DATA.event.liveStreamUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-red-400/50 bg-red-600/20 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ivory-50 backdrop-blur-md transition hover:bg-red-600 hover:border-red-400"
+          >
+            <Radio className="h-4 w-4 text-red-400" />
+            Live Streaming
           </a>
         </motion.div>
 

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Calendar, Clock, MapPin, Navigation, CalendarPlus, Church } from 'lucide-react';
+import { Calendar, Clock, MapPin, Navigation, CalendarPlus, Church, Radio, Youtube } from 'lucide-react';
 import NauticalMotionCanvas from './NauticalMotionCanvas';
 import { AnchorDivider } from './NauticalDecor';
 import { WEDDING_DATA, getGoogleCalendarUrl } from '../data/weddingData';
@@ -194,6 +194,41 @@ export default function EventLocation() {
                 >
                   <CalendarPlus className="h-4 w-4" />
                   Save to Google Calendar
+                </a>
+              </div>
+            </div>
+
+            {/* Live Streaming YouTube Card */}
+            <div className="mt-4 rounded-2xl border border-gold-500/30 bg-gradient-to-br from-navy-950/90 via-navy-900/80 to-navy-950/90 p-5 sm:p-6 backdrop-blur-md">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-3.5">
+                  <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-400/40 bg-red-500/15 text-red-300">
+                    <Radio className="h-5 w-5" />
+                    <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-500 animate-ping opacity-75" />
+                    <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-500" />
+                  </div>
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-[10px] font-display uppercase tracking-[0.22em] text-gold-300">
+                      <span>Siaran Langsung Pemberkatan</span>
+                    </div>
+                    <h4 className="mt-1 font-serif text-2xl font-semibold text-ivory-50">
+                      Live Streaming YouTube
+                    </h4>
+                    <p className="mt-1 text-xs sm:text-sm leading-relaxed text-ivory-200/75">
+                      Bagi keluarga dan sahabat yang berhalangan hadir langsung, mari bergabung
+                      menyaksikan ibadah pemberkatan secara daring melalui YouTube Live.
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href={event.liveStreamUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-red-400/50 bg-red-600/90 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-luxury transition hover:bg-red-500"
+                >
+                  <Youtube className="h-4 w-4" />
+                  Tonton Live Streaming
                 </a>
               </div>
             </div>

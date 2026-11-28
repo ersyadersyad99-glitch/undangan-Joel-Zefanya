@@ -45,6 +45,8 @@ export const WEDDING_DATA = {
       'https://www.google.com/maps/search/?api=1&query=Q293%2BM73+Marga+Mulya+Bekasi+Utara',
     mapsEmbedUrl:
       'https://maps.google.com/maps?q=GBI+Teluk+Buyung+House+of+Prayer+Q293%2BM73+Bekasi+Utara&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    liveStreamUrl: 'https://www.youtube.com/live/48YFXQneWmw?si=RI4mjD4yiW_rRjve',
+    liveStreamLabel: 'YouTube Live — Pemberkatan Nikah Joel & Zefanya',
     bannerPhoto: '/photos/event-banner-v2.jpeg',
     bannerObjectPosition: '50% 26%',
   },
@@ -213,17 +215,7 @@ export const WEDDING_DATA = {
       motionClass: 'kb-zoom-out-left',
     },
   ],
-  initialWishes: [
-    {
-      id: 'seed-3',
-      name: 'Rekan Perwira Pelayaran',
-      attendance: 'Hadir',
-      guests: 2,
-      message:
-        'Fair winds and following seas, Capt. Joel & Zefanya! Semoga bahtera pernikahan kalian selalu kokoh, penuh sukacita, dan menjadi berkat bagi banyak orang.',
-      createdAt: '2026-11-26T09:00:00+07:00',
-    },
-  ],
+  initialWishes: [],
 };
 
 export function getGoogleCalendarUrl() {

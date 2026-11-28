@@ -5,6 +5,12 @@ import { AnchorDivider } from './NauticalDecor';
 import { WEDDING_DATA } from '../data/weddingData';
 
 const STORAGE_KEY = 'joel_zefanya_rsvp_wishes_v3';
+const SEED_IDS = new Set(['seed-1', 'seed-2', 'seed-3']);
+
+function stripSeedWishes(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter((item) => item && !SEED_IDS.has(item.id));
+}
 
 function formatRelativeDate(iso) {
   try {
@@ -26,15 +32,12 @@ export default function RsvpWishes({ guestName, onNotify }) {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          const cleaned = parsed.filter((item) => item?.id !== 'seed-1' && item?.id !== 'seed-2');
-          if (cleaned.length > 0) return cleaned;
-        }
+        return stripSeedWishes(parsed);
       }
     } catch {
       // ignore storage errors
     }
-    return WEDDING_DATA.initialWishes;
+    return [];
   });
 
   const [name, setName] = useState(guestName || '');
@@ -58,12 +61,7 @@ export default function RsvpWishes({ guestName, onNotify }) {
         if (!ct.includes('application/json')) return;
         const data = await res.json();
         if (cancelled || !data?.synced || !Array.isArray(data.wishes)) return;
-        if (data.wishes.length > 0) {
-          // Keep cloud wishes on top, followed by any initial seed wishes not yet in cloud
-          const cloudIds = new Set(data.wishes.map((w) => w.id));
-          const seeds = WEDDING_DATA.initialWishes.filter((s) => !cloudIds.has(s.id));
-          setWishes([...data.wishes, ...seeds]);
-        }
+        setWishes(stripSeedWishes(data.wishes));
       } catch {
         // fallback cleanly to localStorage
       }
@@ -125,9 +123,7 @@ export default function RsvpWishes({ guestName, onNotify }) {
       if (ct.includes('application/json')) {
         const data = await res.json();
         if (data?.synced && Array.isArray(data.wishes)) {
-          const cloudIds = new Set(data.wishes.map((w) => w.id));
-          const seeds = WEDDING_DATA.initialWishes.filter((s) => !cloudIds.has(s.id));
-          setWishes([...data.wishes, ...seeds]);
+          setWishes(stripSeedWishes(data.wishes));
         }
       }
     } catch {
@@ -307,52 +303,65 @@ export default function RsvpWishes({ guestName, onNotify }) {
             </div>
 
             <div className="max-h-[470px] space-y-3.5 overflow-y-auto pr-1">
-              {wishes.map((w) => (
-                <motion.article
-                  key={w.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="rounded-2xl border border-gold-500/25 bg-white/90 p-4 sm:p-5 shadow-cardIvory"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 font-serif text-base font-semibold text-gold-300">
-                        {w.name.charAt(0).toUpperCase()}
+              {wishes.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-gold-500/40 bg-white/75 px-6 py-12 text-center shadow-cardIvory">
+                  <HeartHandshake className="mx-auto h-8 w-8 text-gold-600/80" />
+                  <p className="mt-3 font-serif text-2xl font-semibold text-navy-900">
+                    Belum Ada Ucapan Doa
+                  </p>
+                  <p className="mt-1.5 text-sm text-navy-800/70">
+                    Jadilah yang pertama menuliskan doa dan restu terbaik untuk Joel &amp; Zefanya
+                    melalui formulir di samping.
+                  </p>
+                </div>
+              ) : (
+                wishes.map((w) => (
+                  <motion.article
+                    key={w.id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="rounded-2xl border border-gold-500/25 bg-white/90 p-4 sm:p-5 shadow-cardIvory"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 font-serif text-base font-semibold text-gold-300">
+                          {w.name.charAt(0).toUpperCase()}
+                        </div>
+                        <div>
+                          <h4 className="font-serif text-xl font-semibold text-navy-900 leading-none">
+                            {w.name}
+                          </h4>
+                          <p className="mt-1 text-[11px] text-navy-700/60">
+                            {formatRelativeDate(w.createdAt)}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="font-serif text-xl font-semibold text-navy-900 leading-none">
-                          {w.name}
-                        </h4>
-                        <p className="mt-1 text-[11px] text-navy-700/60">
-                          {formatRelativeDate(w.createdAt)}
-                        </p>
-                      </div>
+
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                          w.attendance === 'Hadir'
+                            ? 'bg-emerald-950/10 text-emerald-800 border border-emerald-700/20'
+                            : w.attendance === 'Masih Ragu'
+                            ? 'bg-amber-950/10 text-amber-800 border border-amber-700/20'
+                            : 'bg-navy-900/10 text-navy-700 border border-navy-900/15'
+                        }`}
+                      >
+                        {w.attendance === 'Hadir' ? (
+                          <CheckCircle2 className="h-3 w-3" />
+                        ) : w.attendance === 'Masih Ragu' ? (
+                          <HelpCircle className="h-3 w-3" />
+                        ) : (
+                          <Clock3 className="h-3 w-3" />
+                        )}
+                        {w.attendance}
+                        {w.attendance === 'Hadir' && w.guests ? ` (${w.guests})` : ''}
+                      </span>
                     </div>
 
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                        w.attendance === 'Hadir'
-                          ? 'bg-emerald-950/10 text-emerald-800 border border-emerald-700/20'
-                          : w.attendance === 'Masih Ragu'
-                          ? 'bg-amber-950/10 text-amber-800 border border-amber-700/20'
-                          : 'bg-navy-900/10 text-navy-700 border border-navy-900/15'
-                      }`}
-                    >
-                      {w.attendance === 'Hadir' ? (
-                        <CheckCircle2 className="h-3 w-3" />
-                      ) : w.attendance === 'Masih Ragu' ? (
-                        <HelpCircle className="h-3 w-3" />
-                      ) : (
-                        <Clock3 className="h-3 w-3" />
-                      )}
-                      {w.attendance}
-                      {w.attendance === 'Hadir' && w.guests ? ` (${w.guests})` : ''}
-                    </span>
-                  </div>
-
-                  <p className="mt-3 text-sm leading-relaxed text-navy-800/85">{w.message}</p>
-                </motion.article>
-              ))}
+                    <p className="mt-3 text-sm leading-relaxed text-navy-800/85">{w.message}</p>
+                  </motion.article>
+                ))
+              )}
             </div>
           </div>
         </div>
